@@ -1,5 +1,6 @@
 'use client';
 
+import Y7Logo from '../lib/Y7Logo';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { fmtBytes, fmtTime, warmCore, type Probe } from '@/lib/ffmpeg';
 import { probeFile, runPipeline, type Progress } from '@/lib/pipeline';
@@ -153,19 +154,18 @@ export default function Page() {
   };
 
   return (
-    <div className="wrap">
+    <div className="page">
       <header className="top">
-        <h1>
-          Compression <span>Modulator</span>
-        </h1>
-        <p>run a clip through deliberately terrible compression, frame by frame</p>
+        <Y7Logo />
+        <h1>Compression Modulator</h1>
+        <p className="lede">Wreck a video, one frame at a time.</p>
       </header>
 
-      <div className="grid">
+      <div>
         {/* ------------------------------------------------------ clip + look */}
         <div>
           <section className="panel">
-            <h2>The clip</h2>
+            <h2>Video</h2>
             <div className="body">
               <div
                 className={`drop${over ? ' over' : ''}`}
@@ -190,7 +190,7 @@ export default function Page() {
                 ) : (
                   <>
                     <b>Drop a video here</b>
-                    <small>it stays on your machine &mdash; nothing is uploaded</small>
+                    <small>or click to choose</small>
                   </>
                 )}
               </div>
@@ -260,7 +260,7 @@ export default function Page() {
           </section>
 
           <section className="panel">
-            <h2>The look</h2>
+            <h2>Look</h2>
             <div className="body">
               <div className="dial">
                 <div className="dial-head">
@@ -324,8 +324,7 @@ export default function Page() {
                 </div>
               </div>
               <div className="hint">
-                how often new settings are picked. Every frame buzzes; slower holds make the
-                variation pulse instead.
+                How often the settings change. Every frame buzzes, longer holds pulse.
               </div>
 
               <div className="row">
@@ -333,15 +332,15 @@ export default function Page() {
                 <div className="ctl">
                   <span className="muted">#{c.seed}</span>
                   <button
-                    className="ghost"
+                    className="btn"
                     onClick={() => set('seed', Math.floor(Math.random() * 1e6))}
                   >
-                    give me a different one
+                    New number
                   </button>
                 </div>
               </div>
               <div className="hint">
-                same number, same result &mdash; roll it for a different set of random frames
+                The same number always gives the same result.
               </div>
             </div>
           </section>
@@ -350,7 +349,7 @@ export default function Page() {
         {/* ---------------------------------------------------- output + run */}
         <div>
           <section className="panel">
-            <h2>The output</h2>
+            <h2>Output</h2>
             <div className="body">
               <div className="row">
                 <label className="lbl">Size</label>
@@ -492,7 +491,7 @@ export default function Page() {
                       disabled={!probe?.hasAudio}
                       onChange={(e) => set('keepAudio', e.target.checked)}
                     />
-                    keep the original sound
+                    Keep the original sound
                     {probe && !probe.hasAudio && ' (this clip has none)'}
                   </label>
                 </div>
@@ -545,11 +544,11 @@ export default function Page() {
                 <div style={{ marginTop: 14 }}>
                   <video className="out" src={result.url} controls loop playsInline />
                   <div className="actions">
-                    <a className="ghost primary" href={result.url} download={`wrecked_${c.seed}.mp4`}>
-                      download the video
+                    <a className="go" href={result.url} download={`wrecked_${c.seed}.mp4`}>
+                      Download
                     </a>
                     {manifest && (
-                      <a className="ghost" href={manifest} download={`wrecked_${c.seed}.json`}>
+                      <a className="btn" href={manifest} download={`wrecked_${c.seed}.json`}>
                         settings
                       </a>
                     )}
@@ -567,7 +566,7 @@ export default function Page() {
           <section className="panel">
             <h2>
               <button className="disclose" onClick={() => setAdvanced((a) => !a)}>
-                {advanced ? '▾' : '▸'} The actual compression settings
+                {advanced ? '▾' : '▸'} Compression settings
               </button>
             </h2>
             {advanced && (
@@ -583,7 +582,7 @@ export default function Page() {
                       setC((p) => ({ ...p, manual: e.target.checked, raw: from }));
                     }}
                   />
-                  set these by hand (turns the two dials off)
+                  Set these by hand (turns the two dials off)
                 </label>
 
                 <div className="row">
@@ -688,7 +687,7 @@ ffmpeg -framerate ${c.outFps} -i thumb%05d.jpg -pix_fmt yuv420p \\
       </div>
 
       <p className="foot">
-        Everything happens in this page &mdash; no upload, no server, no queue.
+        Runs in your browser. Nothing is uploaded.
       </p>
     </div>
   );
