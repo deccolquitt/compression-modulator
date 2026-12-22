@@ -165,6 +165,22 @@ export default function Page() {
         {/* ------------------------------------------------------ clip + look */}
         <div>
           <section className="panel">
+            <h2>Example</h2>
+            <video
+              className="example"
+              src={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/example.mp4`}
+              autoPlay
+              loop
+              muted
+              playsInline
+            />
+            <p className="example-note">
+              <span>Before</span>
+              <span>After</span>
+            </p>
+          </section>
+
+          <section className="panel">
             <h2>Video</h2>
             <div className="body">
               <div
